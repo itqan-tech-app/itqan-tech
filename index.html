@@ -565,20 +565,14 @@
       </div>
       <div class="p-5 space-y-4 text-sm">
         <p class="text-slate-700 dark:text-slate-200 leading-relaxed">
-          لتحميل أحدث نسخة APK رسمية وموقّعة مباشرة لهواتف أندرويد (`arm64-v8a`):
+          نسخة أندرويد الرسمية الجاهزة للتثبيت المباشر (حجم الملف نحو 28 ميجابايت • بدون إعلانات):
         </p>
-        <div class="space-y-2.5">
-          <a href="https://github.com/773124121h-stack/mushaf-alabad/releases" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-bold px-4 py-3 transition">
-            <i data-lucide="download-cloud" class="w-4 h-4 text-goldLight"></i>
-            <span>فتح صفحة الإصدارات الرسمية (Releases)</span>
-          </a>
-          <a href="https://github.com/773124121h-stack/mushaf-alabad/actions" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-800 dark:text-white font-bold px-4 py-2.5 text-xs transition">
-            <i data-lucide="cpu" class="w-4 h-4 text-goldAccent"></i>
-            <span>أو تحميل أحدث بناء تجريبي (GitHub Actions)</span>
-          </a>
-        </div>
+        <a href="https://github.com/itqan-tech-app/mushaf-alabad/releases/latest/download/Mushaf-AlAbad-latest.apk" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-bold px-4 py-3.5 transition">
+          <i data-lucide="download-cloud" class="w-5 h-5 text-goldLight"></i>
+          <span>بدء التحميل المباشر (APK)</span>
+        </a>
         <p class="text-[11.5px] text-slate-500 dark:text-slate-400">
-          نصيحة للنشر العام: عند رفع ملف الـ APK داخل قسم <strong>Releases</strong> في GitHub، يستطيع أي زائر تحميله بضغطة واحدة دون تسجيل دخول.
+          بعد اكتمال التنزيل، اضغط على الملف لتثبيت التطبيق مباشرة على هاتفك.
         </p>
       </div>
     </div>
@@ -763,7 +757,7 @@
       const copyShareUrlBtn = document.getElementById('copyShareUrlBtn');
       if (copyShareUrlBtn) {
         copyShareUrlBtn.addEventListener('click', function () {
-          copyText('https://github.com/773124121h-stack/mushaf-alabad/releases', 'تم نسخ رابط تحميل مصحف العابد');
+          copyText('https://itqan-tech.netlify.app', 'تم نسخ رابط موقع إتقان للتقنية');
         });
       }
 
