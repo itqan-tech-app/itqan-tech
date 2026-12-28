@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إتقان للتقنية | ITQAN TECH — تطبيقات عربية متقنة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0B3B2E',
+            emeraldMid: '#125442',
+            emeraldDark: '#07261D',
+            goldAccent: '#D4AF37',
+            goldLight: '#E5C158',
+            ivoryBg: '#FAF8F3',
+          },
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', 'sans-serif'],
+            serif: ['Amiri', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', system-ui, sans-serif; }
+    .hero-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .gold-border { border: 1px solid rgba(212, 175, 55, 0.35); }
+    .faq-answer { display: none; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-ivoryBg text-slate-800 dark:bg-[#0B1411] dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 rounded-full bg-emeraldDeep text-white border border-goldAccent px-5 py-2.5 shadow-2xl text-sm font-semibold">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-goldLight"></i>
+    <span id="toastText">تم بنجاح</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-emeraldDeep/95 backdrop-blur border-b border-goldAccent/30 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5 shrink-0">
+        <img src="images/itqan_logo.jpg" alt="شعار إتقان للتقنية" class="w-10 h-10 rounded-xl object-cover border border-goldAccent/60" />
+        <div class="leading-tight">
+          <div class="font-extrabold text-base text-goldLight">إتقان للتقنية</div>
+          <div class="text-[10px] tracking-widest text-white/70">ITQAN TECH</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-sm font-semibold">
+        <a href="#home" class="hover:text-goldLight transition">الرئيسية</a>
+        <a href="#mushaf" class="hover:text-goldLight transition">مصحف العابد</a>
+        <a href="#apps" class="hover:text-goldLight transition">التطبيقات</a>
+        <a href="#services" class="hover:text-goldLight transition">الخدمات</a>
+        <a href="#faq" class="hover:text-goldLight transition">التثبيت والأسئلة</a>
+        <a href="#privacy" class="hover:text-goldLight transition">الخصوصية</a>
+        <a href="#contact" class="hover:text-goldLight transition">تواصل معنا</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="تبديل المظهر" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-goldLight transition">
+          <i id="themeIcon" data-lucide="moon" class="w-5 h-5"></i>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="القائمة" class="md:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden md:hidden bg-emeraldDark border-t border-goldAccent/20 px-4 py-3 space-y-2 text-sm font-semibold">
+      <a href="#home" class="mobile-nav-link block py-1.5 hover:text-goldLight">الرئيسية</a>
+      <a href="#mushaf" class="mobile-nav-link block py-1.5 hover:text-goldLight">مصحف العابد</a>
+      <a href="#apps" class="mobile-nav-link block py-1.5 hover:text-goldLight">التطبيقات</a>
+      <a href="#services" class="mobile-nav-link block py-1.5 hover:text-goldLight">الخدمات</a>
+      <a href="#faq" class="mobile-nav-link block py-1.5 hover:text-goldLight">التثبيت والأسئلة</a>
+      <a href="#privacy" class="mobile-nav-link block py-1.5 hover:text-goldLight">الخصوصية</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 hover:text-goldLight">تواصل معنا</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-emeraldDeep via-emeraldDeep to-emeraldDark text-white hero-pattern">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-goldAccent/40 px-3.5 py-1 text-xs font-bold text-goldLight">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>برمجيات عربية آمنة • بدون إعلانات مزعجة</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+          حيث يلتقي <span class="text-goldLight">الإتقان</span> بالتقنية الحديثة
+        </h1>
+
+        <p class="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl">
+          في <strong>إتقان للتقنية</strong> نطوّر تطبيقات جوال وأنظمة رقمية عملية، سريعة، ومصمّمة بعناية فائقة لتجربة مستخدم عربية مريحة وآمنة — بدءاً من تطبيق <strong>«مصحف العابد»</strong> المخطوط باليد وحتى الأنظمة الذكية القادمة.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#mushaf" class="inline-flex items-center gap-2 rounded-xl bg-goldAccent hover:bg-goldLight text-emeraldDark font-extrabold px-6 py-3 shadow-lg transition">
+            <i data-lucide="download" class="w-5 h-5"></i>
+            <span>تحميل مصحف العابد V4.9.14</span>
+          </a>
+          <a href="#apps" class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3 transition">
+            <i data-lucide="layout-grid" class="w-5 h-5 text-goldLight"></i>
+            <span>استكشف تطبيقاتنا</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-center">
+            <div class="text-xl font-extrabold text-goldLight">100%</div>
+            <div class="text-xs text-white/75 mt-0.5">خصوصية وأمان</div>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-center">
+            <div class="text-xl font-extrabold text-goldLight">604</div>
+            <div class="text-xs text-white/75 mt-0.5">صفحة مخطوطة</div>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-center">
+            <div class="text-xl font-extrabold text-goldLight">20</div>
+            <div class="text-xs text-white/75 mt-0.5">قارئاً للقرآن</div>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-center">
+            <div class="text-xl font-extrabold text-goldLight">0</div>
+            <div class="text-xs text-white/75 mt-0.5">إعلانات أو تتبع</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-sm rounded-3xl bg-emeraldDark/80 border border-goldAccent/50 p-5 shadow-2xl">
+          <img src="images/itqan_logo.jpg" alt="شعار إتقان للتقنية الرسمي" class="w-full h-auto rounded-2xl shadow-lg border border-goldAccent/30" />
+          <div class="mt-4 flex items-center justify-between text-xs text-white/80">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              الموقع الرسمي المعتمد
+            </span>
+            <span class="text-goldLight font-bold">HTTPS آمن</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship App: Mushaf Al-Abad -->
+  <section id="mushaf" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-goldAccent">إصدارنا الرئيسي</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep dark:text-goldLight mt-1">تطبيق مصحف العابد</h2>
+      </div>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-emeraldDeep/10 dark:bg-goldAccent/15 text-emeraldDeep dark:text-goldLight border border-goldAccent/40 px-3.5 py-1 text-xs font-bold">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        أحدث إصدار: V4.9.14 • Android
+      </span>
+    </div>
+
+    <div class="rounded-3xl bg-white dark:bg-[#121F1A] gold-border shadow-xl overflow-hidden">
+      <div class="p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-start">
+        <!-- App Identity Card -->
+        <div class="lg:col-span-4 flex flex-col items-center text-center bg-ivoryBg dark:bg-emeraldDark/60 rounded-2xl p-6 border border-goldAccent/25">
+          <img src="images/mushaf_icon.png" alt="أيقونة مصحف العابد" class="w-28 h-28 rounded-2xl shadow-md border-2 border-goldAccent object-cover" />
+          <h3 class="mt-4 text-xl font-extrabold text-emeraldDeep dark:text-goldLight font-serif">مصحف العابد</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">مصحف مخطوط 100% بالرسم العثماني • رواية حفص</p>
+
+          <div class="w-full mt-5 space-y-2.5">
+            <button id="openDownloadModalBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-bold px-4 py-3 shadow transition">
+              <i data-lucide="download" class="w-4 h-4 text-goldLight"></i>
+              <span>تحميل APK للأندرويد</span>
+            </button>
+            <button id="copyShareUrlBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-goldAccent/15 hover:bg-goldAccent/25 text-emeraldDeep dark:text-goldLight font-bold px-4 py-2.5 text-sm transition">
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <span>نسخ رابط التطبيق للمشاركة</span>
+            </button>
+          </div>
+
+          <div class="w-full mt-4 pt-4 border-t border-slate-200 dark:border-white/10 grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-lg bg-white dark:bg-white/5 p-2">
+              <div class="text-slate-500 dark:text-slate-400">النظام</div>
+              <div class="font-bold mt-0.5">Android 7+</div>
+            </div>
+            <div class="rounded-lg bg-white dark:bg-white/5 p-2">
+              <div class="text-slate-500 dark:text-slate-400">الإصدار</div>
+              <div class="font-bold mt-0.5">V4.9.14</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive App Tabs -->
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-white/10 pb-3" role="tablist">
+            <button type="button" data-tab="overview" class="app-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-emeraldDeep text-goldLight transition">نظرة عامة</button>
+            <button type="button" data-tab="features" class="app-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/20 transition">أبرز المزايا</button>
+            <button type="button" data-tab="changelog" class="app-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/20 transition">سجل التحديثات</button>
+            <button type="button" data-tab="calligrapher" class="app-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/20 transition">عن الخطاط</button>
+          </div>
+
+          <div id="tab-overview" class="app-tab-panel pt-5 space-y-4">
+            <p class="leading-relaxed text-slate-700 dark:text-slate-200">
+              تطبيق قرآني فريد يعرض <strong>«مصحف العابد»</strong> كاملاً بخط اليد الجميل في <strong>604 صفحات</strong> مطابقة لترقيم مصحف المدينة النبوية، مع الحفاظ التام على جمال المخطوط وإطاره، وربط كل آية بدقة عالية بالتلاوة الصوتية والتفسير والمعاني والإعراب والتجويد والمتشابهات.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-ivoryBg dark:bg-white/5 p-3.5 border border-slate-200/80 dark:border-white/10 flex gap-3">
+                <i data-lucide="book-open-check" class="w-5 h-5 text-goldAccent shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-bold text-sm">مصحف مخطوط 100%</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">نسختان (بدون رسم افتراضياً + بالرسم مع تنزيل الصفحات الـ 17 المختلفة فقط).</p>
+                </div>
+              </div>
+              <div class="rounded-xl bg-ivoryBg dark:bg-white/5 p-3.5 border border-slate-200/80 dark:border-white/10 flex gap-3">
+                <i data-lucide="headphones" class="w-5 h-5 text-goldAccent shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-bold text-sm">20 قارئاً وتظليل ذهبي</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">تتبع فوري للآية المقروءة مع تكرار للحفظ وتنزيل للسور دون إنترنت.</p>
+                </div>
+              </div>
+              <div class="rounded-xl bg-ivoryBg dark:bg-white/5 p-3.5 border border-slate-200/80 dark:border-white/10 flex gap-3">
+                <i data-lucide="library" class="w-5 h-5 text-goldAccent shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-bold text-sm">تفسير وتجويد دون إنترنت</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">التفسير الميسّر، معاني الكلمات، الإعراب، أحكام التجويد، والمتشابهات مدمجة بالكامل.</p>
+                </div>
+              </div>
+              <div class="rounded-xl bg-ivoryBg dark:bg-white/5 p-3.5 border border-slate-200/80 dark:border-white/10 flex gap-3">
+                <i data-lucide="scroll-text" class="w-5 h-5 text-goldAccent shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-bold text-sm">ملحقات مخطوطة (أ – ز)</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">دعاء الختم، أسماء الله الحسنى، الرواية، الضبط، فهرس السور، والتعريف بالمصحف.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-features" class="app-tab-panel hidden pt-5">
+            <ul class="grid sm:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-200">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-goldAccent shrink-0 mt-1"></i>تدوير تلقائي بحساس الهاتف حتى عند قفل تدوير النظام.</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-goldAccent shrink-0 mt-1"></i>التفاف تلقائي لبدء ختمة جديدة بعد آخر ملحق.</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-goldAccent shrink-0 mt-1"></i>بحث نصي وموضوعي دون إنترنت + بحث صوتي عبر الإنترنت.</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-goldAccent shrink-0 mt-1"></i>وضع الحفظ («لقّني») والتكرار بالمقطع من آية إلى آية.</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-goldAccent shrink-0 mt-1"></i>مواضع سجدات التلاوة الـ 15 وزر العودة للصفحة السابقة.</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-goldAccent shrink-0 mt-1"></i>اقتراحات ذكية لأكثر 5 سور يكرّرها القارئ في الفهرس.</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-goldAccent shrink-0 mt-1"></i>4 خلفيات مريحة للعين (أبيض، كريمي، أخضر هادئ، ليلي).</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-goldAccent shrink-0 mt-1"></i>حفظ كامل للإعدادات والموضع ومفكرة التدبر والعلامات الملونة.</li>
+            </ul>
+          </div>
+
+          <div id="tab-changelog" class="app-tab-panel hidden pt-5 space-y-3 text-sm">
+            <div class="rounded-xl bg-ivoryBg dark:bg-white/5 p-3.5 border-r-4 border-goldAccent">
+              <div class="font-bold text-emeraldDeep dark:text-goldLight">الإصدار V4.9.14 (الأحدث)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">تنزيل انتقائي لصفحات الرسم الـ 17 فقط دون إعادة تحميل الـ 604 صفحات، مع الحفاظ على التحديثات السابقة.</p>
+            </div>
+            <div class="rounded-xl bg-ivoryBg dark:bg-white/5 p-3.5 border-r-4 border-emeraldDeep dark:border-emerald-500">
+              <div class="font-bold text-emeraldDeep dark:text-goldLight">الإصدار V4.9.13</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">إعادة تنظيم القائمة الجانبية، منع انضغاط الصفحة مع لوحة المفاتيح، ثبات السطر عند التدوير، مواضع السجدات الـ 15، زر العودة للصفحة السابقة، شريط الأكثر قراءة لديك، والالتفاف التلقائي للختمة الجديدة.</p>
+            </div>
+            <div class="rounded-xl bg-ivoryBg dark:bg-white/5 p-3.5 border-r-4 border-slate-400">
+              <div class="font-bold text-emeraldDeep dark:text-goldLight">الإصدارات V4.9.9 – V4.9.12</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">التدقيق الكامل لإحداثيات الآيات (602/604 صفحة)، شاشة الغلاف المخطوط المتناوبة، ترتيب الملحقات (أ–ز)، والتدوير التلقائي بحساس أندرويد.</p>
+            </div>
+          </div>
+
+          <div id="tab-calligrapher" class="app-tab-panel hidden pt-5 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <p>
+              كُتب <strong>«مصحف العابد»</strong> كاملاً بخط اليد بالرسم العثماني على رواية حفص عن عاصم، بقلم الخطاط <strong>عابد بن عبد الله بن علي بن عبد الله الأشول</strong>.
+            </p>
+            <p>
+              استغرقت كتابته قرابة عامٍ ونصف، من <strong>15 صفر 1443هـ (23 سبتمبر 2021م)</strong> حتى <strong>5 رمضان 1444هـ (27 مارس 2023م)</strong>، في 604 صفحات موافقة لترقيم مصحف المدينة النبوية، وتولّت <strong>إتقان للتقنية</strong> إعداده وتطويره رقمياً.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apps Portfolio with Interactive Filter -->
+  <section id="apps" class="bg-white/70 dark:bg-white/[0.02] border-y border-slate-200/70 dark:border-white/10 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold text-goldAccent">بوابة المنتجات</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep dark:text-goldLight mt-1">تطبيقات ومشاريع إتقان للتقنية</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-emeraldDeep text-goldLight transition">الكل</button>
+          <button type="button" data-filter="islamic" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-200 transition">تطبيقات إسلامية</button>
+          <button type="button" data-filter="business" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-200 transition">أنظمة مالية وإدارية</button>
+          <button type="button" data-filter="upcoming" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-200 transition">قريباً</button>
+        </div>
+      </div>
+
+      <div id="appsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article data-category="islamic" class="app-card rounded-2xl bg-white dark:bg-[#121F1A] gold-border p-6 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">متاح للتحميل</span>
+              <span class="text-xs font-bold text-goldAccent">V4.9.14</span>
+            </div>
+            <h3 class="mt-4 text-lg font-extrabold text-emeraldDeep dark:text-goldLight">مصحف العابد المخطوط</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              تطبيق أندرويد للمصحف الشريف بخط اليد مع التلاوة والتفسير والتجويد والملحقات المخطوطة دون إعلانات.
+            </p>
+          </div>
+          <a href="#mushaf" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-emeraldDeep dark:text-goldLight hover:underline">
+            <span>التفاصيل والتحميل</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </a>
+        </article>
+
+        <article data-category="business upcoming" class="app-card rounded-2xl bg-white dark:bg-[#121F1A] border border-slate-200 dark:border-white/10 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">قيد التطوير</span>
+              <span class="text-xs text-slate-400">مالي وإداري</span>
+            </div>
+            <h3 class="mt-4 text-lg font-extrabold text-emeraldDeep dark:text-white">أنظمة المحاسبة وإدارة الأعمال</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              حلول رقمية عربية لإدارة الفواتير، المخزون، والتقارير المالية بدقة عالية وواجهة بسيطة.
+            </p>
+          </div>
+          <button type="button" data-project="أنظمة المحاسبة وإدارة الأعمال" class="notify-btn mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-goldAccent hover:underline">
+            <span>أشعرني عند الإطلاق</span>
+            <i data-lucide="bell" class="w-4 h-4"></i>
+          </button>
+        </article>
+
+        <article data-category="islamic upcoming" class="app-card rounded-2xl bg-white dark:bg-[#121F1A] border border-slate-200 dark:border-white/10 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">قريباً</span>
+              <span class="text-xs text-slate-400">إسلامي</span>
+            </div>
+            <h3 class="mt-4 text-lg font-extrabold text-emeraldDeep dark:text-white">أدوات الأذكار والورد اليومي</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              تطبيق خفيف لأذكار الصباح والمساء والمسبحة الرقمية بتصميم هادئ يعمل 100% دون إنترنت.
+            </p>
+          </div>
+          <button type="button" data-project="أدوات الأذكار والورد اليومي" class="notify-btn mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-goldAccent hover:underline">
+            <span>أشعرني عند الإطلاق</span>
+            <i data-lucide="bell" class="w-4 h-4"></i>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-extrabold text-goldAccent">ماذا نقدم</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep dark:text-goldLight mt-1">خدمات إتقان للتقنية</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="rounded-2xl bg-white dark:bg-[#121F1A] gold-border p-5">
+        <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center mb-4">
+          <i data-lucide="smartphone" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-extrabold text-base">تطبيقات أندرويد وFlutter</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">بناء تطبيقات سريعة ومستقرة تعمل بكفاءة عالية على مختلف هواتف أندرويد.</p>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-[#121F1A] gold-border p-5">
+        <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center mb-4">
+          <i data-lucide="wifi-off" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-extrabold text-base">حلول تعمل دون إنترنت</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">تخزين محلي ذكي وتنزيل انتقائي للملفات لتعمل التطبيقات حتى في ضعف الشبكة.</p>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-[#121F1A] gold-border p-5">
+        <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center mb-4">
+          <i data-lucide="palette" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-extrabold text-base">تجربة مستخدم عربية</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">واجهات RTL مريحة للعين وبسيطة الاستخدام تراعي التفاصيل الدقيقة.</p>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-[#121F1A] gold-border p-5">
+        <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center mb-4">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-extrabold text-base">أمان وخصوصية تامة</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">تطبيقات نظيفة بدون تتبع خفي وبدون أذونات غير ضرورية وبحماية كاملة للبيانات.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation Guide & FAQ -->
+  <section id="faq" class="bg-white/70 dark:bg-white/[0.02] border-y border-slate-200/70 dark:border-white/10 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-extrabold text-goldAccent">دليل سريع</span>
+        <h2 class="text-2xl font-extrabold text-emeraldDeep dark:text-goldLight">طريقة تثبيت الـ APK على أندرويد</h2>
+        <div class="space-y-3 pt-2">
+          <div class="flex gap-3 rounded-xl bg-white dark:bg-[#121F1A] p-4 border border-slate-200 dark:border-white/10">
+            <span class="w-7 h-7 rounded-full bg-emeraldDeep text-goldLight font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <p class="text-sm text-slate-700 dark:text-slate-200">اضغط على زر <strong>«تحميل APK للأندرويد»</strong> وانتظر اكتمال تنزيل الملف على هاتفك.</p>
+          </div>
+          <div class="flex gap-3 rounded-xl bg-white dark:bg-[#121F1A] p-4 border border-slate-200 dark:border-white/10">
+            <span class="w-7 h-7 rounded-full bg-emeraldDeep text-goldLight font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <p class="text-sm text-slate-700 dark:text-slate-200">افتح الملف من الإشعارات أو مجلد التنزيلات، وإذا طلب الهاتف السماح بالتثبيت من هذا المصدر فوافق عليه.</p>
+          </div>
+          <div class="flex gap-3 rounded-xl bg-white dark:bg-[#121F1A] p-4 border border-slate-200 dark:border-white/10">
+            <span class="w-7 h-7 rounded-full bg-emeraldDeep text-goldLight font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <p class="text-sm text-slate-700 dark:text-slate-200">اضغط <strong>«تثبيت»</strong> (أو <strong>«تحديث»</strong> إن كان لديك إصدار سابق؛ ستبقى علاماتك وملاحظاتك محفوظة تلقائياً).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-3">
+        <span class="text-xs font-extrabold text-goldAccent">الأسئلة الشائعة</span>
+        <h2 class="text-2xl font-extrabold text-emeraldDeep dark:text-goldLight mb-2">إجابات تهمّك</h2>
+
+        <div class="faq-item open rounded-xl bg-white dark:bg-[#121F1A] border border-slate-200 dark:border-white/10 overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-4 py-3.5 text-right font-bold text-sm flex items-center justify-between gap-2">
+            <span>هل تطبيق «مصحف العابد» مجاني تماماً وبدون إعلانات؟</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-goldAccent transition-transform"></i>
+          </button>
+          <div class="faq-answer px-4 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            نعم، التطبيق مجاني بالكامل وخالٍ تماماً من أي إعلانات أو اشتراكات مخفية.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-xl bg-white dark:bg-[#121F1A] border border-slate-200 dark:border-white/10 overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-4 py-3.5 text-right font-bold text-sm flex items-center justify-between gap-2">
+            <span>هل يعمل التطبيق دون إنترنت؟</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-goldAccent transition-transform"></i>
+          </button>
+          <div class="faq-answer px-4 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            التفسير الميسّر، معاني الكلمات، الإعراب، التجويد، والبحث النصي والموضوعي تعمل دون إنترنت تلقائياً، كما يمكنك تنزيل صفحات المصحف والتلاوات الصوتية مرة واحدة لتعمل بالكامل دون إنترنت. (البحث الصوتي فقط يتطلب اتصالاً بالإنترنت).
+          </div>
+        </div>
+
+        <div class="faq-item rounded-xl bg-white dark:bg-[#121F1A] border border-slate-200 dark:border-white/10 overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-4 py-3.5 text-right font-bold text-sm flex items-center justify-between gap-2">
+            <span>هل أُفقد علاماتي المرجعية وملاحظاتي عند التحديث لإصدار أحدث؟</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-goldAccent transition-transform"></i>
+          </button>
+          <div class="faq-answer px-4 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            لا، عند تثبيت الإصدار الجديد فوق الإصدار السابق (تحديث) تبقى جميع العلامات المرجعية، مفكرة التدبر، الإعدادات، والصفحات المنزَّلة محفوظة كما هي.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-xl bg-white dark:bg-[#121F1A] border border-slate-200 dark:border-white/10 overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-4 py-3.5 text-right font-bold text-sm flex items-center justify-between gap-2">
+            <span>لماذا تنزيل «نسخة الرسم» سريع جداً؟</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-goldAccent transition-transform"></i>
+          </button>
+          <div class="faq-answer px-4 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            لأن التطبيق يحمّل فقط الصفحات الـ 17 التي تحتوي على رسم، بينما يقرأ بقية الـ 587 صفحة مباشرة من النسخة المحفوظة على جهازك دون إعادة تنزيل.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Policy & Terms (Google Play Ready) -->
+  <section id="privacy" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="rounded-3xl bg-white dark:bg-[#121F1A] gold-border p-6 sm:p-8 shadow-md">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-extrabold text-goldAccent">الشفافية والأمان</span>
+          <h2 class="text-2xl font-extrabold text-emeraldDeep dark:text-goldLight mt-0.5">سياسة الخصوصية وشروط الاستخدام</h2>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" data-legal="privacy" class="legal-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emeraldDeep text-goldLight">سياسة الخصوصية</button>
+          <button type="button" data-legal="terms" class="legal-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200">شروط الاستخدام</button>
+        </div>
+      </div>
+
+      <div id="legal-privacy" class="legal-panel pt-5 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+        <p>تحترم <strong>إتقان للتقنية</strong> خصوصيتك بالكامل. صُمّمت تطبيقاتنا — ومنها <strong>مصحف العابد</strong> — للعمل بأقصى درجات الأمان والخصوصية:</p>
+        <ul class="list-disc pr-5 space-y-1.5 text-xs sm:text-sm">
+          <li><strong>لا نجمع أي بيانات شخصية:</strong> لا نطلب تسجيل حساب، ولا نجمع اسمك أو بريدك أو موقعك الجغرافي أو سجل قراءتك.</li>
+          <li><strong>تخزين محلي فقط:</strong> تُحفظ علاماتك المرجعية وملاحظات التدبر وإعداداتك والملفات المنزَّلة محلياً على جهازك فقط.</li>
+          <li><strong>الأذونات الاختيارية:</strong> يُستخدم إذن الميكروفون فقط عند ضغطك على زر البحث الصوتي، ويُستخدم الإنترنت فقط عند تشغيل التلاوة المباشرة أو تنزيل الصفحات/التلاوات/التفاسير.</li>
+          <li><strong>خالٍ من الإعلانات والتتبع:</strong> لا نستخدم أي مكتبات إعلانات أو أدوات تتبع سلوكي لطرف ثالث.</li>
+        </ul>
+      </div>
+
+      <div id="legal-terms" class="legal-panel hidden pt-5 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+        <p>باستخدامك لموقع وتطبيقات <strong>إتقان للتقنية</strong>:</p>
+        <ul class="list-disc pr-5 space-y-1.5 text-xs sm:text-sm">
+          <li>تُقدَّم تطبيقاتنا القرآنية مجاناً للاستخدام الشخصي والتعليمي والخيري.</li>
+          <li>تُحفظ حقوق المخطوطات والخط اليدوي للخطاط <strong>عابد بن عبد الله الأشول</strong>، وحقوق البرمجة والإعداد الرقمي لـ <strong>إتقان للتقنية</strong>.</li>
+          <li>يُمنع إعادة توزيع التطبيق بعد تعديله أو تضمين إعلانات تجارية فيه دون إذن مسبق.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Feedback -->
+  <section id="contact" class="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="rounded-3xl bg-emeraldDeep text-white p-6 sm:p-10 shadow-2xl border border-goldAccent/40">
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold text-goldLight">يسعدنا سماعك</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">تواصل مع إتقان للتقنية</h2>
+        <p class="text-sm text-white/75 mt-1">أرسل ملاحظاتك، اقتراحاتك، أو أبلغ عن أي مشكلة في التطبيق.</p>
+      </div>
+
+      <form id="contactForm" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="senderName" class="block text-xs font-bold text-goldLight mb-1">الاسم</label>
+            <input id="senderName" type="text" required placeholder="اكتب اسمك" class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-goldLight" />
+          </div>
+          <div>
+            <label for="msgType" class="block text-xs font-bold text-goldLight mb-1">نوع الرسالة</label>
+            <select id="msgType" class="w-full rounded-xl bg-emeraldDark border border-white/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-goldLight">
+              <option value="اقتراح ميزة">اقتراح ميزة جديدة</option>
+              <option value="الإبلاغ عن خطأ">الإبلاغ عن خطأ تقني</option>
+              <option value="استفسار عام">استفسار عام أو تعاون</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="msgBody" class="block text-xs font-bold text-goldLight mb-1">الرسالة</label>
+          <textarea id="msgBody" rows="4" required placeholder="اكتب تفاصيل ملاحظتك أو استفسارك هنا..." class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-goldLight"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-goldAccent hover:bg-goldLight text-emeraldDark font-extrabold px-6 py-3 text-sm shadow transition">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>تجهيز وإرسال الرسالة</span>
+          </button>
+          <button id="copyFeedbackBtn" type="button" class="inline-flex items-center gap-1.5 text-xs text-white/80 hover:text-goldLight transition">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>نسخ نص الرسالة</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-emeraldDark text-white/80 border-t border-goldAccent/25 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <img src="images/itqan_logo.jpg" alt="إتقان للتقنية" class="w-8 h-8 rounded-lg object-cover border border-goldAccent/50" />
+        <div>
+          <div class="font-bold text-goldLight">إتقان للتقنية — ITQAN TECH</div>
+          <div class="text-white/60">برمجيات عربية متقنة • آمنة ومجانية</div>
+        </div>
+      </div>
+      <div class="text-white/60">© 2026 إتقان للتقنية. جميع الحقوق محفوظة.</div>
+    </div>
+  </footer>
+
+  <!-- Download Modal -->
+  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#121F1A] gold-border shadow-2xl overflow-hidden">
+      <div class="bg-emeraldDeep text-white px-5 py-4 flex items-center justify-between border-b border-goldAccent/40">
+        <div class="font-bold text-base text-goldLight">تحميل تطبيق مصحف العابد (V4.9.14)</div>
+        <button id="closeDownloadModal" type="button" class="text-white/80 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-4 text-sm">
+        <p class="text-slate-700 dark:text-slate-200 leading-relaxed">
+          لتحميل أحدث نسخة APK رسمية وموقّعة مباشرة لهواتف أندرويد (`arm64-v8a`):
+        </p>
+        <div class="space-y-2.5">
+          <a href="https://github.com/773124121h-stack/mushaf-alabad/releases" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-bold px-4 py-3 transition">
+            <i data-lucide="download-cloud" class="w-4 h-4 text-goldLight"></i>
+            <span>فتح صفحة الإصدارات الرسمية (Releases)</span>
+          </a>
+          <a href="https://github.com/773124121h-stack/mushaf-alabad/actions" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-800 dark:text-white font-bold px-4 py-2.5 text-xs transition">
+            <i data-lucide="cpu" class="w-4 h-4 text-goldAccent"></i>
+            <span>أو تحميل أحدث بناء تجريبي (GitHub Actions)</span>
+          </a>
+        </div>
+        <p class="text-[11.5px] text-slate-500 dark:text-slate-400">
+          نصيحة للنشر العام: عند رفع ملف الـ APK داخل قسم <strong>Releases</strong> في GitHub، يستطيع أي زائر تحميله بضغطة واحدة دون تسجيل دخول.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const text = document.getElementById('toastText');
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3000);
+      }
+
+      function copyText(str, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(function () {
+            showToast(okMsg);
+          }).catch(function () {
+            fallbackCopy(str, okMsg);
+          });
+        } else {
+          fallbackCopy(str, okMsg);
+        }
+      }
+
+      function fallbackCopy(str, okMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast(okMsg);
+      }
+
+      // Theme toggle
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      function applyTheme(dark) {
+        htmlEl.classList.toggle('dark', dark);
+        const icon = document.getElementById('themeIcon');
+        if (icon) {
+          icon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+          if (window.lucide) window.lucide.createIcons();
+        }
+        try { localStorage.setItem('itqan_theme', dark ? 'dark' : 'light'); } catch (_) {}
+      }
+      try {
+        if (localStorage.getItem('itqan_theme') === 'dark') applyTheme(true);
+      } catch (_) {}
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          applyTheme(!htmlEl.classList.contains('dark'));
+        });
+      }
+
+      // Mobile Menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (a) {
+          a.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // App Tabs
+      const tabBtns = document.querySelectorAll('.app-tab-btn');
+      const tabPanels = document.querySelectorAll('.app-tab-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) {
+            b.className = 'app-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/20 transition';
+          });
+          btn.className = 'app-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-emeraldDeep text-goldLight transition';
+          tabPanels.forEach(function (p) {
+            p.classList.toggle('hidden', p.id !== 'tab-' + target);
+          });
+        });
+      });
+
+      // Portfolio Filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const appCards = document.querySelectorAll('.app-card');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const f = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-200 transition';
+          });
+          btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-emeraldDeep text-goldLight transition';
+          appCards.forEach(function (card) {
+            const cats = (card.getAttribute('data-category') || '').split(' ');
+            card.classList.toggle('hidden', f !== 'all' && cats.indexOf(f) === -1);
+          });
+        });
+      });
+
+      // Notify buttons
+      document.querySelectorAll('.notify-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const proj = btn.getAttribute('data-project') || 'التطبيق القادم';
+          const msgBody = document.getElementById('msgBody');
+          const msgType = document.getElementById('msgType');
+          if (msgType) msgType.value = 'استفسار عام';
+          if (msgBody) msgBody.value = 'أرغب بإشعاري فور إطلاق: ' + proj;
+          const contact = document.getElementById('contact');
+          if (contact) contact.scrollIntoView({ behavior: 'smooth' });
+          showToast('تم تجهيز طلب الإشعار لمشروع: ' + proj);
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = btn.closest('.faq-item');
+          if (item) item.classList.toggle('open');
+        });
+      });
+
+      // Legal Tabs
+      const legalBtns = document.querySelectorAll('.legal-tab-btn');
+      const legalPanels = document.querySelectorAll('.legal-panel');
+      legalBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-legal');
+          legalBtns.forEach(function (b) {
+            b.className = 'legal-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200';
+          });
+          btn.className = 'legal-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emeraldDeep text-goldLight';
+          legalPanels.forEach(function (p) {
+            p.classList.toggle('hidden', p.id !== 'legal-' + target);
+          });
+        });
+      });
+
+      // Download Modal
+      const downloadModal = document.getElementById('downloadModal');
+      const openDownloadModalBtn = document.getElementById('openDownloadModalBtn');
+      const closeDownloadModal = document.getElementById('closeDownloadModal');
+      if (openDownloadModalBtn && downloadModal) {
+        openDownloadModalBtn.addEventListener('click', function () {
+          downloadModal.classList.remove('hidden');
+          downloadModal.classList.add('flex');
+        });
+      }
+      if (closeDownloadModal && downloadModal) {
+        closeDownloadModal.addEventListener('click', function () {
+          downloadModal.classList.add('hidden');
+          downloadModal.classList.remove('flex');
+        });
+      }
+      if (downloadModal) {
+        downloadModal.addEventListener('click', function (e) {
+          if (e.target === downloadModal) {
+            downloadModal.classList.add('hidden');
+            downloadModal.classList.remove('flex');
+          }
+        });
+      }
+
+      // Share link copy
+      const copyShareUrlBtn = document.getElementById('copyShareUrlBtn');
+      if (copyShareUrlBtn) {
+        copyShareUrlBtn.addEventListener('click', function () {
+          copyText('https://github.com/773124121h-stack/mushaf-alabad/releases', 'تم نسخ رابط تحميل مصحف العابد');
+        });
+      }
+
+      // Contact form
+      const contactForm = document.getElementById('contactForm');
+      const copyFeedbackBtn = document.getElementById('copyFeedbackBtn');
+      function buildFormattedMessage() {
+        const name = (document.getElementById('senderName').value || '').trim();
+        const type = document.getElementById('msgType').value;
+        const body = (document.getElementById('msgBody').value || '').trim();
+        return 'المرسل: ' + (name || 'زائر') + '\nالنوع: ' + type + '\nالرسالة:\n' + body;
+      }
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const formatted = buildFormattedMessage();
+          copyText(formatted, 'تم تجهيز رسالتك ونسخها — يمكنك لصقها وإرسالها مباشرة');
+          contactForm.reset();
+        });
+      }
+      if (copyFeedbackBtn) {
+        copyFeedbackBtn.addEventListener('click', function () {
+          const body = (document.getElementById('msgBody').value || '').trim();
+          if (!body) {
+            showToast('اكتب رسالتك أولاً قبل النسخ');
+            return;
+          }
+          copyText(buildFormattedMessage(), 'تم نسخ نص الرسالة');
+        });
+      }
+
+      // Dynamic data loader from apps.json (works seamlessly with GitHub Pages & Pages CMS)
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      function renderDynamicData(data) {
+        if (!data) return;
+        const f = data.flagship;
+        if (f) {
+          const featEl = document.getElementById('tab-features');
+          if (featEl && Array.isArray(f.features) && f.features.length) {
+            featEl.innerHTML = '<ul class="grid sm:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-200">' +
+              f.features.map(function (item) {
+                return '<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-goldAccent shrink-0 mt-1"></i>' + esc(item) + '</li>';
+              }).join('') + '</ul>';
+          }
+          const chEl = document.getElementById('tab-changelog');
+          if (chEl && Array.isArray(f.changelog) && f.changelog.length) {
+            chEl.innerHTML = f.changelog.map(function (c, i) {
+              const border = i === 0 ? 'border-goldAccent' : (i === 1 ? 'border-emeraldDeep dark:border-emerald-500' : 'border-slate-400');
+              return '<div class="rounded-xl bg-ivoryBg dark:bg-white/5 p-3.5 border-r-4 ' + border + '">' +
+                '<div class="font-bold text-emeraldDeep dark:text-goldLight">' + esc(c.version) + '</div>' +
+                '<p class="text-xs text-slate-600 dark:text-slate-300 mt-1">' + esc(c.notes) + '</p></div>';
+            }).join('');
+          }
+          const bioEl = document.getElementById('tab-calligrapher');
+          if (bioEl && f.calligrapher_bio) {
+            bioEl.innerHTML = '<p>' + esc(f.calligrapher_bio) + '</p>';
+          }
+        }
+        const grid = document.getElementById('appsGrid');
+        if (grid && Array.isArray(data.apps) && data.apps.length) {
+          grid.innerHTML = data.apps.map(function (app) {
+            const cats = [app.category || 'islamic', app.is_upcoming ? 'upcoming' : ''].filter(Boolean).join(' ');
+            const badgeCls = app.is_upcoming
+              ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+              : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+            const cardBorder = app.is_upcoming ? 'border border-slate-200 dark:border-white/10 shadow-sm' : 'gold-border shadow-md';
+            const actionHtml = (!app.is_upcoming && app.download_url)
+              ? '<a href="' + esc(app.download_url) + '" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-emeraldDeep dark:text-goldLight hover:underline"><span>التفاصيل والتحميل</span><i data-lucide="arrow-left" class="w-4 h-4"></i></a>'
+              : '<button type="button" data-project="' + esc(app.name) + '" class="notify-btn mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-goldAccent hover:underline"><span>أشعرني عند الإطلاق</span><i data-lucide="bell" class="w-4 h-4"></i></button>';
+            return '<article data-category="' + esc(cats) + '" class="app-card rounded-2xl bg-white dark:bg-[#121F1A] ' + cardBorder + ' p-6 flex flex-col justify-between">' +
+              '<div><div class="flex items-center justify-between gap-2">' +
+              '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + badgeCls + '">' + esc(app.status) + '</span>' +
+              '<span class="text-xs font-bold text-goldAccent">' + esc(app.version) + '</span></div>' +
+              '<h3 class="mt-4 text-lg font-extrabold text-emeraldDeep dark:text-goldLight">' + esc(app.name) + '</h3>' +
+              '<p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">' + esc(app.description) + '</p></div>' +
+              actionHtml + '</article>';
+          }).join('');
+          grid.querySelectorAll('.notify-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const proj = btn.getAttribute('data-project') || 'التطبيق القادم';
+              const msgBody = document.getElementById('msgBody');
+              const msgType = document.getElementById('msgType');
+              if (msgType) msgType.value = 'استفسار عام';
+              if (msgBody) msgBody.value = 'أرغب بإشعاري فور إطلاق: ' + proj;
+              const contact = document.getElementById('contact');
+              if (contact) contact.scrollIntoView({ behavior: 'smooth' });
+              showToast('تم تجهيز طلب الإشعار لمشروع: ' + proj);
+            });
+          });
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }
+
+      fetch('apps.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d) renderDynamicData(d); })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

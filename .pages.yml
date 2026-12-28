@@ -1,0 +1,120 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: apps_config
+    label: "إدارة موقع وتطبيقات إتقان للتقنية"
+    type: file
+    path: apps.json
+    format: json
+    fields:
+      - name: site
+        label: "إعدادات الموقع والتواصل"
+        type: object
+        fields:
+          - name: brand_ar
+            label: "اسم الهوية (عربي)"
+            type: string
+          - name: brand_en
+            label: "اسم الهوية (إنجليزي)"
+            type: string
+          - name: tagline
+            label: "العنوان الرئيسي"
+            type: string
+          - name: description
+            label: "النبذة التعريفية"
+            type: text
+          - name: contact_email
+            label: "البريد الإلكتروني للتواصل (اختياري)"
+            type: string
+          - name: whatsapp_url
+            label: "رابط واتساب (اختياري)"
+            type: string
+          - name: telegram_url
+            label: "رابط تيليجرام (اختياري)"
+            type: string
+      - name: flagship
+        label: "التطبيق الرئيسي (مصحف العابد)"
+        type: object
+        fields:
+          - name: name
+            label: "اسم التطبيق"
+            type: string
+          - name: subtitle
+            label: "الوصف المختصر"
+            type: string
+          - name: version
+            label: "رقم الإصدار الحالي"
+            type: string
+          - name: platform
+            label: "النظام المدعوم"
+            type: string
+          - name: icon
+            label: "أيقونة التطبيق"
+            type: image
+          - name: releases_url
+            label: "رابط التحميل الرسمي (Releases)"
+            type: string
+          - name: actions_url
+            label: "رابط البناء التجريبي (Actions)"
+            type: string
+          - name: overview
+            label: "نظرة عامة"
+            type: text
+          - name: features
+            label: "قائمة المزايا"
+            type: string
+            list: true
+          - name: changelog
+            label: "سجل التحديثات"
+            type: object
+            list: true
+            fields:
+              - name: version
+                label: "عنوان الإصدار"
+                type: string
+              - name: notes
+                label: "تفاصيل التحديث"
+                type: text
+          - name: calligrapher_bio
+            label: "عن الخطاط"
+            type: text
+      - name: apps
+        label: "قائمة جميع التطبيقات (إضافة / تعديل / حذف)"
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: "المعرّف المختصر (إنجليزي)"
+            type: string
+          - name: name
+            label: "اسم التطبيق"
+            type: string
+          - name: category
+            label: "التصنيف"
+            type: select
+            options:
+              values:
+                - value: islamic
+                  label: "تطبيقات إسلامية"
+                - value: business
+                  label: "أنظمة مالية وإدارية"
+          - name: status
+            label: "الحالة (متاح للتحميل أو قريباً)"
+            type: string
+          - name: version
+            label: "رقم الإصدار"
+            type: string
+          - name: description
+            label: "وصف التطبيق"
+            type: text
+          - name: download_url
+            label: "رابط التحميل المباشر (اتركه فارغاً إن كان قريباً)"
+            type: string
+          - name: icon
+            label: "صورة أو أيقونة التطبيق"
+            type: image
+          - name: is_upcoming
+            label: "هل التطبيق قريباً؟"
+            type: boolean
