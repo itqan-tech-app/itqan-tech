@@ -1,0 +1,20 @@
+{
+  "name": "مصحف العابد — قارئ الويب الرسمي",
+  "short_name": "مصحف العابد",
+  "description": "المصحف الشريف مخطوطاً 100% بالرسم العثماني بقلم الخطاط عابد الأشول — إتقان للتقنية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B3B2E",
+  "theme_color": "#0B3B2E",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "../images/mushaf_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

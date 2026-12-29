@@ -14,8 +14,8 @@
     "version": "V1.0.0",
     "platform": "Android 7+",
     "icon": "images/mushaf_icon.png",
-    "releases_url": "https://github.com/itqan-tech-app/mushaf-alabad/releases/latest/download/Mushaf-AlAbad-latest.apk",
-    "actions_url": "https://github.com/itqan-tech-app/mushaf-alabad/actions",
+    "releases_url": "https://github.com/773124121h-stack/mushaf-alabad/releases/latest/download/Mushaf-AlAbad-latest.apk",
+    "actions_url": "https://github.com/773124121h-stack/mushaf-alabad/actions",
     "overview": "تطبيق قرآني فريد يعرض «مصحف العابد» كاملاً بخط اليد الجميل في 604 صفحات مطابقة لترقيم مصحف المدينة النبوية، مع الحفاظ التام على جمال المخطوط وإطاره، وربط كل آية بدقة عالية بالتلاوة الصوتية والتفسير والمعاني والإعراب والتجويد والمتشابهات.",
     "features": [
       "تدوير تلقائي بحساس الهاتف حتى عند قفل تدوير النظام.",
@@ -43,7 +43,7 @@
       "status": "متاح للتحميل",
       "version": "V1.0.0",
       "description": "تطبيق أندرويد للمصحف الشريف بخط اليد مع التلاوة والتفسير والتجويد والملحقات المخطوطة دون إعلانات.",
-      "download_url": "https://github.com/itqan-tech-app/mushaf-alabad/releases/latest/download/Mushaf-AlAbad-latest.apk",
+      "download_url": "https://github.com/773124121h-stack/mushaf-alabad/releases/latest/download/Mushaf-AlAbad-latest.apk",
       "icon": "images/mushaf_icon.png",
       "is_upcoming": false
     },
